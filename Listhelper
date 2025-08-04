@@ -1,0 +1,33 @@
+import streamlit as st
+
+# --- Function Definitions ---
+def find_max(numbers):
+    return max(numbers)
+
+def find_min(numbers):
+    return min(numbers)
+
+def calculate_sum(numbers):
+    return sum(numbers)
+
+def calculate_average(numbers):
+    return sum(numbers) / len(numbers) if numbers else 0
+
+# --- Streamlit UI ---
+st.set_page_config(page_title="List Helper", page_icon="📋")
+st.title("📋 List Helper Functions")
+st.write("Enter a list of numbers to find **Max**, **Min**, **Sum**, and **Average**.")
+
+user_input = st.text_input("Enter numbers separated by commas (e.g., 5, 10, 15)")
+
+if user_input:
+    try:
+        # Convert input to list of numbers
+        numbers = [float(num.strip()) for num in user_input.split(",") if num.strip() != '']
+        st.markdown("### 📊 Results")
+        st.write("🔼 Maximum:", find_max(numbers))
+        st.write("🔽 Minimum:", find_min(numbers))
+        st.write("➕ Sum:", calculate_sum(numbers))
+        st.write("📈 Average:", round(calculate_average(numbers), 2))
+    except ValueError:
+        st.error("❌ Please enter a valid list of numbers separated by commas.")
